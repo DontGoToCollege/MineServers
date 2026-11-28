@@ -10,7 +10,7 @@
     <RootNamespace>MineServers</RootNamespace>
     <AssemblyName>MineServers</AssemblyName>
     <LangVersion>latest</LangVersion>
-    <Version>1.5.0</Version>
+    <Version>1.5.1</Version>
     <Authors>DontGoToCollege</Authors>
     <Product>MineServers</Product>
     <Description>Simple local Minecraft server hosting with your choice of tunnel</Description>

@@ -20,7 +20,7 @@ if (Test-Path $archive) { throw "Version $version is already archived. Raise <Ve
 if ($LASTEXITCODE -ne 0) { throw "Tests failed; nothing was built." }
 
 & $dotnet publish $proj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true `
-    -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o $out
+    -p:IncludeNativeLibrariesForSelfExtract=true -o $out  # not compressed: that unpacks every assembly into RAM at start (over 60 MB more)
 if ($LASTEXITCODE -ne 0) { throw "Publish failed." }
 Get-ChildItem $out -File | Where-Object { $_.Name -ne "MineServers.exe" } | Remove-Item -Force
 
